@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xerox Kadaiku | Professional Print Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: #333;
+            background-color: #0a192f;
+        }
+
+        #three-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(10, 25, 47, 0.9);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(42, 91, 215, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            color: #64ffda;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ccd6f6;
+        }
+
+        .logo-text span {
+            color: #64ffda;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ccd6f6;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: #64ffda;
+            background-color: rgba(100, 255, 218, 0.1);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #2a5bd7 0%, #64ffda 100%);
+            color: #0a192f;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(42, 91, 215, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(42, 91, 215, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            background-color: rgba(10, 25, 47, 0.85);
+            padding: 50px;
+            text-align: center;
+            position: absolute;
+            top: 100px;
+            
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: #ccd6f6;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #64ffda 0%, #2a5bd7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            line-height: 1.7;
+            color: #8892b0;
+        }
+
+        /* Sections Common Styles */
+        section {
+            padding: 100px 0;
+            margin: 50px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: #ccd6f6;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #2a5bd7 0%, #64ffda 100%);
+            border-radius: 2px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background: rgba(10, 25, 47, 0.8);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s;
+            text-align: center;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(42, 91, 215, 0.3);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #64ffda;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(100, 255, 218, 0.5);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #ccd6f6;
+        }
+
+        .service-card p {
+            color: #8892b0;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .pricing-card {
+            background: rgba(10, 25, 47, 0.8);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(42, 91, 215, 0.3);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #64ffda;
+            box-shadow: 0 5px 20px rgba(100, 255, 218, 0.2);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, #64ffda 0%, #2a5bd7 100%);
+            color: #0a192f;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-bottom-left-radius: 15px;
+        }
+
+        .price {
+            font-size: 3rem;
+            color: #64ffda;
+            font-weight: 700;
+            margin: 25px 0;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: #8892b0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+            color: #ccd6f6;
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-features li i {
+            color: #64ffda;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #ccd6f6;
+        }
+
+        .contact-info p {
+            margin-bottom: 35px;
+            line-height: 1.7;
+            color: #8892b0;
+            font-size: 1.1rem;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            color: #ccd6f6;
+        }
+
+        .contact-details i {
+            background: linear-gradient(135deg, #2a5bd7 0%, #64ffda 100%);
+            color: #0a192f;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: rgba(10, 25, 47, 0.8);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #ccd6f6;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 8px;
+            font-size: 1.05rem;
+            background: rgba(20, 40, 70, 0.5);
+            color: #ccd6f6;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #64ffda;
+            box-shadow: 0 0 10px rgba(100, 255, 218, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(5, 15, 30, 0.95);
+            color: #8892b0;
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #ccd6f6;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(135deg, #2a5bd7 0%, #64ffda 100%);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #8892b0;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: #64ffda;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            color: #8892b0;
+            font-size: 1rem;
+        }
+
+        /* Sound Toggle */
+        .sound-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #2a5bd7 0%, #64ffda 100%);
+            color: #0a192f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(42, 91, 215, 0.4);
+            z-index: 100;
+            transition: all 0.3s;
+            font-size: 1.3rem;
+        }
+
+        .sound-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(42, 91, 215, 0.6);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .hero-content,
+            .contact-form,
+            .service-card,
+            .pricing-card {
+                padding: 30px;
+            }
+            
+            .services-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Three.js Container -->
+    <div id="three-container"></div>
+
+    <!-- Sound Toggle -->
+    <div class="sound-toggle" id="soundToggle">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-print"></i>
+                </div>
+                <div class="logo-text">LUNA <span>XEROX</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="cta-button">Order Now</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Professional <span>Printing Solutions</span> For All Your Needs</h1>
+                <p>We provide high-quality printing, photocopying, binding, and design services with fast turnaround times. From documents to creative projects, we handle it all with precision and care.</p>
+                <button class="cta-button">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-copy"></i>
+                    </div>
+                    <h3>Photocopy & Printing</h3>
+                    <p>High-quality black & white and color photocopying services for documents, reports, and presentations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Binding & Lamination</h3>
+                    <p>Professional binding and lamination services to give your documents a polished and durable finish.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3>ID Card & Passport Photos</h3>
+                    <p>Instant ID card and passport photo printing with proper sizing and background requirements.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-scroll"></i>
+                    </div>
+                    <h3>Banner & Poster Printing</h3>
+                    <p>Large format printing for banners, posters, and signage with vibrant colors and high resolution.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Digital Design</h3>
+                    <p>Custom design services for business cards, brochures, flyers, and other marketing materials.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick turnaround times with pickup and delivery options for your convenience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Basic Prints</h3>
+                    <div class="price">₹0.50<span>/page</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Black & White Copies</li>
+                        <li><i class="fas fa-check"></i> Single-sided Printing</li>
+                        <li><i class="fas fa-check"></i> Standard Paper</li>
+                        <li><i class="fas fa-times"></i> Color Printing</li>
+                        <li><i class="fas fa-times"></i> Binding Service</li>
+                    </ul>
+                    <button class="cta-button">Select Plan</button>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-tag">Most Popular</div>
+                    <h3>Professional Prints</h3>
+                    <div class="price">₹3.00<span>/page</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Color & B/W Copies</li>
+                        <li><i class="fas fa-check"></i> Double-sided Printing</li>
+                        <li><i class="fas fa-check"></i> Premium Paper Options</li>
+                        <li><i class="fas fa-check"></i> Basic Binding</li>
+                        <li><i class="fas fa-times"></i> Design Services</li>
+                    </ul>
+                    <button class="cta-button">Select Plan</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Complete Package</h3>
+                    <div class="price">₹8.00<span>/page</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Premium Color Prints</li>
+                        <li><i class="fas fa-check"></i> All Paper Types</li>
+                        <li><i class="fas fa-check"></i> Professional Binding</li>
+                        <li><i class="fas fa-check"></i> Lamination Included</li>
+                        <li><i class="fas fa-check"></i> Design Assistance</li>
+                    </ul>
+                    <button class="cta-button">Select Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Visit our shop or contact us for all your printing needs. We're here to help with any project, big or small.</p>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Address:</strong> 123 Print Street, Chennai, Tamil Nadu
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong> +91 98765 43210
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong> info@xeroxkadaiku.com
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Hours:</strong> Mon-Sat: 8AM-9PM, Sun: 9AM-2PM
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Needed</label>
+                            <select id="service">
+                                <option value="photocopy">Photocopy/Printing</option>
+                                <option value="binding">Binding/Lamination</option>
+                                <option value="idphoto">ID/Passport Photos</option>
+                                <option value="banner">Banner/Poster Printing</option>
+                                <option value="design">Design Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Describe your printing needs..."></textarea>
+                        </div>
+                        <button type="submit" class="cta-button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Xerox Kadaiku</h3>
+                    <p>Your trusted partner for all printing and photocopy needs since 2010. Quality, speed, and customer satisfaction guaranteed.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#pricing"><i class="fas fa-chevron-right"></i> Pricing</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Photocopy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Printing</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Binding</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> ID Photos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Xerox Kadaiku. All rights reserved. | Designed with ❤️ for printing enthusiasts</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Element for Sound Effects -->
+    <audio id="printSound" src="https://assets.mixkit.co/active_storage/sfx/257/257-preview.mp3" preload="auto"></audio>
+    <audio id="paperSound" src="https://assets.mixkit.co/active_storage/sfx/256/256-preview.mp3" preload="auto"></audio>
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/251/251-preview.mp3" preload="auto"></audio>
+
+    <script>
+        // Main JavaScript Code with Enhanced Three.js and GSAP
+        document.addEventListener('DOMContentLoaded', function() {
+            // Three.js Scene Setup
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ 
+                alpha: true, 
+                antialias: true,
+                powerPreference: "high-performance"
+            });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            document.getElementById('three-container').appendChild(renderer.domElement);
+            
+            // Enhanced Lighting
+            const ambientLight = new THREE.AmbientLight(0x64ffda, 0.2);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(10, 10, 5);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 2048;
+            directionalLight.shadow.mapSize.height = 2048;
+            scene.add(directionalLight);
+            
+            const pointLight = new THREE.PointLight(0x2a5bd7, 0.5, 100);
+            pointLight.position.set(0, 5, 10);
+            pointLight.castShadow = true;
+            scene.add(pointLight);
+            
+            // Camera position
+            camera.position.set(0, 2, 15);
+            
+            // Objects for the scene (printers, papers, clips, photos)
+            const objects = [];
+            const printerColors = [0x2a5bd7, 0x64ffda, 0xff6b35];
+            
+            // Create enhanced printers with more detail
+            for (let i = 0; i < 4; i++) {
+                const printerGroup = new THREE.Group();
+                
+                // Printer main body
+                const bodyGeometry = new THREE.BoxGeometry(3, 2, 2);
+                const bodyMaterial = new THREE.MeshPhongMaterial({ 
+                    color: printerColors[i % printerColors.length],
+                    shininess: 100
+                });
+                const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+                body.castShadow = true;
+                body.receiveShadow = true;
+                printerGroup.add(body);
+                
+                // Printer top with display
+                const topGeometry = new THREE.BoxGeometry(3.2, 0.6, 2.2);
+                const topMaterial = new THREE.MeshPhongMaterial({ color: 0x1a1a1a });
+                const top = new THREE.Mesh(topGeometry, topMaterial);
+                top.position.y = 1.3;
+                top.castShadow = true;
+                printerGroup.add(top);
+                
+                // Display screen
+                const screenGeometry = new THREE.PlaneGeometry(1.5, 0.8);
+                const screenMaterial = new THREE.MeshBasicMaterial({ 
+                    color: 0x00ff00,
+                    emissive: 0x003300
+                });
+                const screen = new THREE.Mesh(screenGeometry, screenMaterial);
+                screen.position.set(0, 1.3, 1.11);
+                screen.rotation.y = Math.PI;
+                printerGroup.add(screen);
+                
+                // Paper tray
+                const trayGeometry = new THREE.BoxGeometry(2.8, 0.3, 2.1);
+                const trayMaterial = new THREE.MeshPhongMaterial({ color: 0x444444 });
+                const tray = new THREE.Mesh(trayGeometry, trayMaterial);
+                tray.position.y = -1.15;
+                tray.position.z = 0.1;
+                tray.castShadow = true;
+                printerGroup.add(tray);
+                
+                // Paper output
+                const outputGeometry = new THREE.BoxGeometry(0.8, 0.1, 1.5);
+                const outputMaterial = new THREE.MeshPhongMaterial({ color: 0x666666 });
+                const output = new THREE.Mesh(outputGeometry, outputMaterial);
+                output.position.set(0.8, -0.5, 1.2);
+                output.rotation.z = -0.2;
+                output.castShadow = true;
+                printerGroup.add(output);
+                
+                // Position printers in a circle
+                const angle = (i / 4) * Math.PI * 2;
+                const radius = 8;
+                printerGroup.position.x = Math.cos(angle) * radius;
+                printerGroup.position.z = Math.sin(angle) * radius;
+                printerGroup.position.y = -1;
+                printerGroup.lookAt(0, 0, 0);
+                
+                // Add animation properties
+                printerGroup.userData = {
+                    speed: 0.003 + Math.random() * 0.005,
+                    amplitude: 0.3 + Math.random() * 0.4,
+                    rotationSpeed: 0.001 + Math.random() * 0.002,
+                    originalY: printerGroup.position.y,
+                    angle: angle,
+                    radius: radius
+                };
+                
+                scene.add(printerGroup);
+                objects.push(printerGroup);
+            }
+            
+            // Create floating papers with text
+            for (let i = 0; i < 25; i++) {
+                const paperGroup = new THREE.Group();
+                
+                // Paper
+                const paperGeometry = new THREE.PlaneGeometry(1.2, 1.7);
+                const paperMaterial = new THREE.MeshPhongMaterial({ 
+                    color: 0xffffff,
+                    side: THREE.DoubleSide,
+                    shininess: 30
+                });
+                const paper = new THREE.Mesh(paperGeometry, paperMaterial);
+                paper.castShadow = true;
+                paper.receiveShadow = true;
+                paperGroup.add(paper);
+                
+                // Add some text lines to paper
+                const lineCount = 3 + Math.floor(Math.random() * 3);
+                for (let j = 0; j < lineCount; j++) {
+                    const lineGeometry = new THREE.PlaneGeometry(1, 0.05);
+                    const lineMaterial = new THREE.MeshBasicMaterial({ 
+                        color: 0xcccccc
+                    });
+                    const line = new THREE.Mesh(lineGeometry, lineMaterial);
+                    line.position.set(0, 0.5 - j * 0.3, 0.01);
+                    paperGroup.add(line);
+                }
+                
+                // Position papers randomly
+                paperGroup.position.x = (Math.random() - 0.5) * 40;
+                paperGroup.position.y = Math.random() * 10;
+                paperGroup.position.z = (Math.random() - 0.5) * 20;
+                
+                // Random rotation
+                paperGroup.rotation.x = Math.random() * Math.PI;
+                paperGroup.rotation.y = Math.random() * Math.PI;
+                paperGroup.rotation.z = Math.random() * Math.PI;
+                
+                // Add animation properties
+                paperGroup.userData = {
+                    speed: 0.002 + Math.random() * 0.005,
+                    amplitude: 0.5 + Math.random() * 1,
+                    rotationSpeed: 0.001 + Math.random() * 0.003,
+                    originalY: paperGroup.position.y,
+                    floatSpeed: 0.5 + Math.random() * 1
+                };
+                
+                scene.add(paperGroup);
+                objects.push(paperGroup);
+            }
+            
+            // Create paper clips
+            for (let i = 0; i < 15; i++) {
+                const clipGroup = new THREE.Group();
+                
+                // Paper clip
+                const clipGeometry = new THREE.TorusGeometry(0.15, 0.03, 8, 20);
+                const clipMaterial = new THREE.MeshPhongMaterial({ 
+                    color: 0xcccccc,
+                    shininess: 100
+                });
+                const clip = new THREE.Mesh(clipGeometry, clipMaterial);
+                clip.castShadow = true;
+                clipGroup.add(clip);
+                
+                // Position clips randomly
+                clipGroup.position.x = (Math.random() - 0.5) * 35;
+                clipGroup.position.y = Math.random() * 8;
+                clipGroup.position.z = (Math.random() - 0.5) * 15;
+                
+                // Random rotation
+                clipGroup.rotation.x = Math.random() * Math.PI;
+                clipGroup.rotation.y = Math.random() * Math.PI;
+                
+                // Add animation properties
+                clipGroup.userData = {
+                    speed: 0.003 + Math.random() * 0.004,
+                    amplitude: 0.2 + Math.random() * 0.3,
+                    rotationSpeed: 0.002 + Math.random() * 0.005,
+                    originalY: clipGroup.position.y
+                };
+                
+                scene.add(clipGroup);
+                objects.push(clipGroup);
+            }
+            
+            // Create photos (framed pictures)
+            for (let i = 0; i < 8; i++) {
+                const photoGroup = new THREE.Group();
+                
+                // Photo frame
+                const frameGeometry = new THREE.BoxGeometry(2, 2.5, 0.2);
+                const frameMaterial = new THREE.MeshPhongMaterial({ 
+                    color: 0x8B4513,
+                    shininess: 50
+                });
+                const frame = new THREE.Mesh(frameGeometry, frameMaterial);
+                frame.castShadow = true;
+                photoGroup.add(frame);
+                
+                // Photo inside
+                const photoGeometry = new THREE.PlaneGeometry(1.7, 2.2);
+                const photoColors = [0x2a5bd7, 0x64ffda, 0xff6b35, 0xffd700, 0x9c27b0];
+                const photoMaterial = new THREE.MeshPhongMaterial({ 
+                    color: photoColors[i % photoColors.length],
+                    side: THREE.DoubleSide
+                });
+                const photo = new THREE.Mesh(photoGeometry, photoMaterial);
+                photo.position.z = 0.11;
+                photo.castShadow = true;
+                photoGroup.add(photo);
+                
+                // Position photos in a circular pattern
+                const angle = (i / 8) * Math.PI * 2 + Math.PI/4;
+                const radius = 12;
+                photoGroup.position.x = Math.cos(angle) * radius;
+                photoGroup.position.z = Math.sin(angle) * radius;
+                photoGroup.position.y = 3 + Math.random() * 3;
+                
+                // Make photos face center
+                photoGroup.lookAt(0, photoGroup.position.y, 0);
+                
+                // Add animation properties
+                photoGroup.userData = {
+                    speed: 0.001 + Math.random() * 0.003,
+                    amplitude: 0.3 + Math.random() * 0.4,
+                    rotationSpeed: 0.0005 + Math.random() * 0.0015,
+                    originalY: photoGroup.position.y,
+                    angle: angle,
+                    radius: radius
+                };
+                
+                scene.add(photoGroup);
+                objects.push(photoGroup);
+            }
+            
+            // Add floating particles (ink particles)
+            const particleCount = 100;
+            const particles = new THREE.BufferGeometry();
+            const particlePositions = new Float32Array(particleCount * 3);
+            const particleColors = new Float32Array(particleCount * 3);
+            
+            for (let i = 0; i < particleCount * 3; i += 3) {
+                particlePositions[i] = (Math.random() - 0.5) * 50;
+                particlePositions[i + 1] = Math.random() * 20;
+                particlePositions[i + 2] = (Math.random() - 0.5) * 30;
+                
+                particleColors[i] = Math.random() * 0.5 + 0.5; // R
+                particleColors[i + 1] = Math.random() * 0.3 + 0.7; // G
+                particleColors[i + 2] = Math.random() * 0.5 + 0.5; // B
+            }
+            
+            particles.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+            particles.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+            
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.1,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.7
+            });
+            
+            const particleSystem = new THREE.Points(particles, particleMaterial);
+            scene.add(particleSystem);
+            
+            // Animation variables
+            let time = 0;
+            const clock = new THREE.Clock();
+            
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                const deltaTime = clock.getDelta();
+                time += deltaTime;
+                
+                // Animate objects
+                objects.forEach(obj => {
+                    // Floating animation
+                    if (obj.userData.originalY !== undefined) {
+                        obj.position.y = obj.userData.originalY + Math.sin(time * obj.userData.speed) * obj.userData.amplitude;
+                    }
+                    
+                    // Rotation animation
+                    obj.rotation.y += obj.userData.rotationSpeed;
+                    
+                    // Special animation for printers (circular motion)
+                    if (obj.userData.radius !== undefined) {
+                        obj.userData.angle += 0.001;
+                        obj.position.x = Math.cos(obj.userData.angle) * obj.userData.radius;
+                        obj.position.z = Math.sin(obj.userData.angle) * obj.userData.radius;
+                        obj.lookAt(0, obj.position.y, 0);
+                    }
+                });
+                
+                // Animate particles
+                const positions = particleSystem.geometry.attributes.position.array;
+                for (let i = 0; i < positions.length; i += 3) {
+                    positions[i + 1] += Math.sin(time + i) * 0.01;
+                    if (positions[i + 1] > 20) positions[i + 1] = 0;
+                }
+                particleSystem.geometry.attributes.position.needsUpdate = true;
+                
+                // Camera movement
+                camera.position.x = Math.sin(time * 0.1) * 3;
+                camera.position.z = 15 + Math.cos(time * 0.05) * 2;
+                camera.lookAt(0, 0, 0);
+                
+                renderer.render(scene, camera);
+            }
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+            
+            // Start animation
+            animate();
+            
+            // GSAP Animations for Page Elements
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate hero content
+            gsap.from('.hero-content', {
+                duration: 1.5,
+                y: 50,
+                opacity: 0,
+                ease: 'power3.out'
+            });
+            
+            // Animate logo
+            gsap.from('.logo', {
+                duration: 1,
+                x: -50,
+                opacity: 0,
+                delay: 0.5,
+                ease: 'power3.out'
+            });
+            
+            // Animate navigation
+            gsap.from('nav ul li', {
+                duration: 1,
+                y: -30,
+                opacity: 0,
+                stagger: 0.1,
+                delay: 0.7,
+                ease: 'power3.out'
+            });
+            
+            // Animate service cards on scroll
+            gsap.utils.toArray('.service-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    duration: 1,
+                    y: 50,
+                    opacity: 0,
+                    delay: i * 0.1,
+                    ease: 'back.out(1.2)'
+                });
+            });
+            
+            // Animate pricing cards
+            gsap.utils.toArray('.pricing-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    duration: 1,
+                    scale: 0.9,
+                    opacity: 0,
+                    delay: i * 0.15,
+                    ease: 'power3.out'
+                });
+            });
+            
+            // Animate contact form
+            gsap.from('.contact-form', {
+                scrollTrigger: {
+                    trigger: '.contact-form',
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                duration: 1.2,
+                x: -100,
+                opacity: 0,
+                ease: 'power3.out'
+            });
+            
+            // Animate contact info
+            gsap.from('.contact-info', {
+                scrollTrigger: {
+                    trigger: '.contact-info',
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                duration: 1.2,
+                x: 100,
+                opacity: 0,
+                ease: 'power3.out'
+            });
+            
+            // Animate footer columns
+            gsap.utils.toArray('.footer-column').forEach((column, i) => {
+                gsap.from(column, {
+                    scrollTrigger: {
+                        trigger: column,
+                        start: 'top 95%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    duration: 0.8,
+                    y: 30,
+                    opacity: 0,
+                    delay: i * 0.1,
+                    ease: 'power2.out'
+                });
+            });
+            
+            // Sound Effects
+            const printSound = document.getElementById('printSound');
+            const paperSound = document.getElementById('paperSound');
+            const clickSound = document.getElementById('clickSound');
+            let soundEnabled = true;
+            
+            // Sound toggle
+            document.getElementById('soundToggle').addEventListener('click', function() {
+                soundEnabled = !soundEnabled;
+                const icon = this.querySelector('i');
+                
+                // Play click sound
+                if (soundEnabled) {
+                    clickSound.currentTime = 0;
+                    clickSound.play().catch(e => console.log("Audio play failed:", e));
+                }
+                
+                if (soundEnabled) {
+                    icon.className = 'fas fa-volume-up';
+                    gsap.to(this, {
+                        backgroundColor: '#2a5bd7',
+                        duration: 0.3
+                    });
+                } else {
+                    icon.className = 'fas fa-volume-mute';
+                    gsap.to(this, {
+                        backgroundColor: '#ff6b35',
+                        duration: 0.3
+                    });
+                }
+            });
+            
+            // Play sound on button clicks
+            document.querySelectorAll('.cta-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (soundEnabled) {
+                        printSound.currentTime = 0;
+                        printSound.play().catch(e => console.log("Audio play failed:", e));
+                    }
+                    
+                    // Button click animation
+                    gsap.to(this, {
+                        duration: 0.1,
+                        scale: 0.95,
+                        yoyo: true,
+                        repeat: 1
+                    });
+                });
+            });
+            
+            // Play sound on form submission
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (soundEnabled) {
+                    paperSound.currentTime = 0;
+                    paperSound.play().catch(e => console.log("Audio play failed:", e));
+                }
+                
+                // Show success message with animation
+                const button = this.querySelector('.cta-button');
+                const originalText = button.textContent;
+                
+                gsap.to(button, {
+                    duration: 0.3,
+                    backgroundColor: '#64ffda',
+                    color: '#0a192f',
+                    onComplete: function() {
+                        button.textContent = 'Message Sent!';
+                        setTimeout(() => {
+                            button.textContent = originalText;
+                            gsap.to(button, {
+                                duration: 0.3,
+                                backgroundColor: '#2a5bd7'
+                            });
+                        }, 2000);
+                    }
+                });
+                
+                // Reset form
+                setTimeout(() => {
+                    this.reset();
+                }, 1000);
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    if (soundEnabled) {
+                        clickSound.currentTime = 0;
+                        clickSound.play().catch(e => console.log("Audio play failed:", e));
+                    }
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
